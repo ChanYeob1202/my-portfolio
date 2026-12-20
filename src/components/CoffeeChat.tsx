@@ -76,13 +76,7 @@ export default function CoffeeChat() {
 
       <div className="coffee-chat-window">
         <div className="coffee-chat-header">
-          <img
-            className="coffee-chat-avatar"
-            src={coffeeChatCopy.avatar}
-            alt=""
-            width={40}
-            height={40}
-          />
+          <Avatar />
           <div>
             <strong>{coffeeChatCopy.name}</strong>
             <small>{coffeeChatCopy.status}</small>
@@ -104,7 +98,7 @@ export default function CoffeeChat() {
           aria-live="polite"
           aria-label={coffeeChatCopy.transcriptLabel}
         >
-          <MichaelMessage paragraphs={coffeeChatCopy.greeting} />
+          <AssistantMessage paragraphs={coffeeChatCopy.greeting} />
 
           {askedIds.map((id, index) => {
             const entry = coffeeChatById[id];
@@ -123,7 +117,7 @@ export default function CoffeeChat() {
                   <div className="coffee-chat-row">
                     <Avatar />
                     <p
-                      className="coffee-chat-bubble from-michael coffee-chat-typing"
+                      className="coffee-chat-bubble from-assistant coffee-chat-typing"
                       aria-label={coffeeChatCopy.typingLabel}
                     >
                       <i />
@@ -132,14 +126,14 @@ export default function CoffeeChat() {
                     </p>
                   </div>
                 ) : (
-                  <MichaelMessage paragraphs={entry.answer} />
+                  <AssistantMessage paragraphs={entry.answer} />
                 )}
               </div>
             );
           })}
 
           {allAsked && !typingId && (
-            <MichaelMessage paragraphs={[coffeeChatCopy.doneMessage]} />
+            <AssistantMessage paragraphs={[coffeeChatCopy.doneMessage]} />
           )}
         </div>
 
@@ -183,22 +177,18 @@ export default function CoffeeChat() {
 
 function Avatar() {
   return (
-    <img
-      className="coffee-chat-avatar"
-      src={coffeeChatCopy.avatar}
-      alt=""
-      width={32}
-      height={32}
-    />
+    <span className="coffee-chat-avatar" aria-hidden="true">
+      ☕
+    </span>
   );
 }
 
-function MichaelMessage({ paragraphs }: { paragraphs: readonly string[] }) {
+function AssistantMessage({ paragraphs }: { paragraphs: readonly string[] }) {
   return (
     <div className="coffee-chat-row">
       <Avatar />
-      <div className="coffee-chat-bubble from-michael">
-        <span className="sr-only">Michael: </span>
+      <div className="coffee-chat-bubble from-assistant">
+        <span className="sr-only">{coffeeChatCopy.speakerLabel}: </span>
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
