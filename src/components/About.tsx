@@ -472,7 +472,7 @@ export default function About() {
                 Here's my order. It comes with a story.
               </h2>
               <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-6">
-                I studied climate change at UCLA, I lead a café team of 15+ in LA, and I build full-stack apps. Every
+                I studied Asian Studies at UCLA, I lead a café team of 15+ in LA, and I build full-stack apps. Every
                 project I've made started with a problem I ran into myself.
               </p>
             </motion.div>
