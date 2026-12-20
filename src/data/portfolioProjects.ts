@@ -104,7 +104,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Our own online store, so the café can sell its own products directly on the website.",
     ],
     tech: ["React", "Tailwind CSS", "Google Analytics", "Vercel"],
-    image: "/img/portfolio/rny.jpg",
+    image: "/img/portfolio/rny.png",
     github: "https://github.com/ChanYeob1202/RNY-Studio-Coffee",
     demo: "https://rnycoffeestudio.com",
     metrics: [

@@ -233,6 +233,9 @@ article img {
   border-radius: 12px;
   background: #2c2b38;
 }
+article:nth-of-type(2) .preview img {
+  aspect-ratio: auto 1890 / 997;
+}
 article:nth-of-type(2) .preview {
   background: #382e27;
 }
