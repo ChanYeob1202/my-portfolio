@@ -7,6 +7,7 @@ export default function Navbar() {
       <nav>
         <a href="#portfolio">Work</a>
         <a href="#about">About</a>
+        <a href="#coffee-chat">Coffee Chat</a>
         <a href="#contact">Contact ↘</a>
       </nav>
     </header>
