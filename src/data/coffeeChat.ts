@@ -8,23 +8,28 @@ export interface CoffeeChatEntry {
 }
 
 export const coffeeChatCopy = {
-  kicker: "Prepared conversation",
+  kicker: "Ask about Michael",
   title: "Coffee Chat with",
   titleAccent: "Michael.",
-  disclosure:
-    "These answers were prepared by Michael. This is not a live chat, and it does not use AI.",
-  intro:
-    "Choose a question to read an answer Michael prepared in advance. Follow-up questions appear when they belong with an answer.",
-  openingLabel: "Suggested questions",
-  remainingLabel: "More questions",
+  name: "Michael's assistant",
+  avatar: "/img/coffee-chat-avatar.jpg",
+  status: "Online",
+  /** The assistant's opening messages, shown before the visitor asks anything. */
+  greeting: [
+    "Hi! I'm Michael's assistant ☕",
+    "I can tell you about Michael: his projects, how he got into software engineering, and what he'd bring to your team. Pick a question below to get started.",
+  ],
+  openingLabel: "Start with one of these",
+  remainingLabel: "Ask something else",
   followUpLabel: "Follow-up",
+  doneMessage:
+    "That's everything Michael prepared for this chat. If you'd like to keep talking, he'd love to hear from you.",
   startOver: "Start over",
-  endConversation: "End conversation",
+  typingLabel: "Michael's assistant is typing",
+  speakerLabel: "Michael's assistant",
   contact: "Contact Michael",
   contactHref: "#contact",
-  ended:
-    "This conversation has ended. Start over to read the prepared answers again, or contact Michael directly.",
-  transcriptLabel: "Coffee Chat transcript",
+  transcriptLabel: "Coffee Chat about Michael",
 } as const;
 
 export const coffeeChatOpeningIds = [
