@@ -4,7 +4,7 @@ export interface PortfolioProject {
 
   tech: string[];
   image: string | null;
-  images?: string[];
+  images?: { src: string; label: string; alt: string }[];
   github: string | null;
   demo: string | null;
   /** Optional heads-up shown under the demo link, e.g. free-tier cold-start warning. */
@@ -62,8 +62,19 @@ export const portfolioProjects: PortfolioProject[] = [
       "Vitest",
       "Tailwind CSS",
     ],
-    image: "/img/portfolio/landr2.jpg",
-    images: ["/img/portfolio/landr.jpg", "/img/portfolio/landr2.jpg"],
+    image: null,
+    images: [
+      {
+        src: "/img/portfolio/landr-dashboard.png",
+        label: "Dashboard",
+        alt: "Landr dashboard with six follow-ups due and a searchable application list",
+      },
+      {
+        src: "/img/portfolio/landr-editor.png",
+        label: "Application editor",
+        alt: "Edit application panel showing hiring stages, salary and interview notes",
+      },
+    ],
     github: "https://github.com/ChanYeob1202/job-tracker",
     demo: "https://landr.land",
     note: "Hosted on a free tier — the first load may take ~30–60s while the server wakes from sleep.",

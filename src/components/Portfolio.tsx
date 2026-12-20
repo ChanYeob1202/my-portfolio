@@ -1,4 +1,8 @@
-import { portfolioProjects } from "../data/portfolioProjects";
+import { useRef, useState } from "react";
+import {
+  portfolioProjects,
+  type PortfolioProject,
+} from "../data/portfolioProjects";
 
 export default function Portfolio() {
   return (
@@ -13,6 +17,7 @@ export default function Portfolio() {
         ({
           title,
           image,
+          images,
           description,
           tech,
           demo,
@@ -23,10 +28,14 @@ export default function Portfolio() {
           next,
         }) => (
           <article key={title}>
-            {image && (
-              <div className="preview">
-                <img loading="lazy" src={image} alt={title + " screenshot"} />
-              </div>
+            {images?.length ? (
+              <Gallery title={title} images={images} />
+            ) : (
+              image && (
+                <div className="preview">
+                  <img loading="lazy" src={image} alt={title + " screenshot"} />
+                </div>
+              )
             )}
             <div>
               <h3>{title}</h3>
@@ -78,5 +87,60 @@ export default function Portfolio() {
         ),
       )}
     </section>
+  );
+}
+
+function Gallery({
+  title,
+  images,
+}: {
+  title: string;
+  images: NonNullable<PortfolioProject["images"]>;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState(0);
+  const current = images[index];
+  function step(direction: number) {
+    setIndex((i) => (i + direction + images.length) % images.length);
+  }
+  return (
+    <div className="preview gallery">
+      <button
+        className="gallery-open"
+        onClick={() => dialog.current?.showModal()}
+        aria-label={`Enlarge ${title} screenshots`}
+      >
+        <img loading="lazy" src={images[0].src} alt={images[0].alt} />
+        <span>View {images.length} screenshots ↗</span>
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label={title + " screenshots"}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") step(-1);
+          if (event.key === "ArrowRight") step(1);
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="gallery-bar">
+          <strong>{title}</strong>
+          <button onClick={() => dialog.current?.close()}>Close ×</button>
+        </div>
+        <img loading="lazy" src={current.src} alt={current.alt} />
+        <div className="gallery-bar">
+          <button aria-label="Previous screenshot" onClick={() => step(-1)}>
+            ←
+          </button>
+          <span aria-live="polite">
+            {index + 1} / {images.length} · {current.label}
+          </span>
+          <button aria-label="Next screenshot" onClick={() => step(1)}>
+            →
+          </button>
+        </div>
+      </dialog>
+    </div>
   );
 }

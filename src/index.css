@@ -459,3 +459,63 @@ summary {
     transition: none;
   }
 }
+
+.gallery {
+  padding: 5% 5% 0;
+}
+.gallery button {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  font:
+    600 13px "DM Sans",
+    sans-serif;
+  min-height: 44px;
+  min-width: 44px;
+}
+.gallery button:hover {
+  color: var(--accent);
+}
+.gallery-open {
+  width: 100%;
+  padding: 0;
+  display: block;
+}
+.gallery-open span {
+  display: block;
+  line-height: 44px;
+}
+.gallery img {
+  aspect-ratio: 2.1;
+  object-fit: contain;
+}
+.gallery dialog {
+  width: min(96vw, 1500px);
+  max-width: 96vw;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.gallery dialog::backdrop {
+  background: #000c;
+}
+.gallery dialog img {
+  max-height: calc(90dvh - 100px);
+  object-position: center;
+}
+.gallery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px;
+  font-size: 13px;
+}
+.gallery-bar:last-child button {
+  font-size: 22px;
+}
+body:has(.gallery dialog[open]) {
+  overflow: hidden;
+}
