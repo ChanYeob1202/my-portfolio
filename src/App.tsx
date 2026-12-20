@@ -1,19 +1,19 @@
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Portfolio from './components/Portfolio'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Portfolio from "./components/Portfolio";
+import Contact from "./components/Contact";
 
 export default function App() {
   return (
-    <div>
+    <div id="hero">
       <Navbar />
-      <Hero />
-      <About />
-      <Portfolio />
+      <main>
+        <Hero />
+        <Portfolio />
+        <About />
+      </main>
       <Contact />
-      <Footer />
     </div>
-  )
+  );
 }
