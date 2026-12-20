@@ -177,9 +177,13 @@ export default function CoffeeChat() {
 
 function Avatar() {
   return (
-    <span className="coffee-chat-avatar" aria-hidden="true">
-      ☕
-    </span>
+    <img
+      className="coffee-chat-avatar"
+      src={coffeeChatCopy.avatar}
+      alt=""
+      width={32}
+      height={32}
+    />
   );
 }
 

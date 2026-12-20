@@ -12,11 +12,12 @@ export const coffeeChatCopy = {
   title: "Coffee Chat with",
   titleAccent: "Michael.",
   name: "Michael's assistant",
-  status: "Answers prepared by Michael · not a live AI",
+  avatar: "/img/coffee-chat-avatar.jpg",
+  status: "Online",
   /** The assistant's opening messages, shown before the visitor asks anything. */
   greeting: [
     "Hi! I'm Michael's assistant ☕",
-    "I can tell you about Michael: his projects, how he got into software engineering, and what he'd bring to your team. Pick a question below. Every answer was prepared by Michael himself, so this isn't a live AI.",
+    "I can tell you about Michael: his projects, how he got into software engineering, and what he'd bring to your team. Pick a question below to get started.",
   ],
   openingLabel: "Start with one of these",
   remainingLabel: "Ask something else",

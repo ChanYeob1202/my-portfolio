@@ -512,17 +512,13 @@ button:focus-visible,
   flex: none;
   width: 32px;
   height: 32px;
-  display: grid;
-  place-items: center;
   border-radius: 50%;
-  background: var(--burgundy);
-  font-size: 16px;
-  line-height: 1;
+  object-fit: cover;
+  background: var(--line);
 }
 .coffee-chat-header .coffee-chat-avatar {
   width: 40px;
   height: 40px;
-  font-size: 20px;
 }
 .coffee-chat-reset {
   margin-left: auto;
